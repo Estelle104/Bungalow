@@ -79,6 +79,20 @@ class DemandeController
             return;
         }
 
+        $disponibilite = BungalowController::voirDisponibilite(
+            $demande['id_bungalow'],
+            $demande['arrivee'],
+            $demande['depart']
+        );
+
+        if (!$disponibilite['disponible']) {
+            self::afficher([
+                'saisie' => $demande,
+                'resultat' => ['erreurs' => [$disponibilite['message']]],
+            ]);
+            return;
+        }
+
         self::afficher([
             'saisie' => $demande,
             'message' => [
