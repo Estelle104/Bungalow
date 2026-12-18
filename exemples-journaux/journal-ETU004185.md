@@ -12,7 +12,7 @@
 | 2 | 18/12 14:30 | 2 | Correction devis | `a10e0ff` | test avec test-tarif | '' |
 | 3 | 18/12 14h50 | 2 | Test de tarification `tests/test-tarif.php` (R5, R6, R7) | `8b55820` | Prix de nuit 180 000 / 216 000 / 324 000 ; sous-totaux A, B, D, E, F, G, H ; bornes des saisons ; bornes de R7 | On pouvait separer les verifications pour faciliter les appels |
 | 5 | 18/12 15:45 | 3 | Pourcentage, pénalité et solde d'annulation (R13, R14) dans `TarifModel` | `` | Paliers hors haute saison et en haute saison ; pénalités 136 800 / 319 200 ; solde 200 de remboursement, 182 200 de reste dû | R14 : seuils doublés, jugés sur la nuit d'arrivée seulement |
-| 6 || 3 | Route `POST /annuler/@id`, `refusAnnulation`, `annuler` (suppression logique) | `1f9affe` | Rakoto annulée au 27/12/2026, 03/01/2027, 05/01/2027 ; annulation répétée : refus ; annulation à la date de départ : refus |  |
+| 6 | 18/12 15| 3 | Route `POST /annuler/@id`, `refusAnnulation`, `annuler` (suppression logique) | `1f9affe` | Rakoto annulée au 27/12/2026, 03/01/2027, 05/01/2027 ; annulation répétée : refus ; annulation à la date de départ : refus |  |
 
 ## Relectures croisées
 
@@ -25,6 +25,6 @@
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | `2a6b9c0` |
-| 2 | | |
+| 1 | `niveau-1` |`745f4e8` |
+| 2 | `niveau-2`|`0f7dbc8` |
 | 3 | | |

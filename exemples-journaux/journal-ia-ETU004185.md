@@ -21,15 +21,19 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 0 | 13h10 | ChatGpt sur navigateur | COrrection du fonction validerDemande et integration avec l'accueil.php  | gardée | '' |  | `a50fc78` |
 | 1 | 14h30 | Claude sur navigateur | Implementer et corriger les fonctions pour les check des sejours | modifiée | J'ai modifie la facons dont il organise le code  | Relecture | `a10e0ff` |
 | 2 | 14h40 | Claude sur navigateur | Donner des donnees de test ou un fichier de test de mes fonctions | gardé | '' | Relecture | `8b55820` |
-| 3 | | | | | | | |
+| 3 | 15h35 | Claude navigateur | implementer les fonctions d'annulations | gardée | '' | Relecture | `1f9affe` |
 
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
+En relisant le code et parfois en testant
 2. Une chose comprise grâce à elle :
+oui, j'ai compris qu'en php on peut aussi creer une sorte de  ODT
+
 3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+la regle de penalite
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
 - [ ] Je peux expliquer l'ensemble du code livré.
