@@ -9,8 +9,8 @@
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 1 | 13h00 | ChatGPT sur navigateur | pourquoi il y toujours cet erreur quand je test  | Gardée (explication) | geardee |  |  |
-| 2 | 12h30 | Assistant X, modèle Y | Écrire tout le calcul du devis | **Rejetée** | Code à base de nombres à virgule : réécrit en entiers | Vanille vendredi 5 février : 216 000 Ar | `18f7a5d` |
-| 3 | 13h40 | Assistant X, modèle Y | Cas de test pour la remise de fidélité | Modifiée | Un cas donnait 5 % en haute saison, contraire à R9 : supprimé | Exemples C, D, D2, E de l'énoncé | `3b5a8f1` |
+| 2 | 14h25 | ChatGPT | Écrit la fonction de remise | **Rejetée** | Rectification des regle de remise  |  |  |
+| 3 | 16h15 | Claude navigateur | explique moi comment procede au bonus | gardee | Modification des appels des fonction et des import | |  |
 
 ## Bilan personnel
 

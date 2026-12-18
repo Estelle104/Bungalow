@@ -20,6 +20,10 @@ final class Base
             $db->exec(file_get_contents(self::RACINE . '/schema.sql'));
             $db->exec(file_get_contents(self::RACINE . '/seed.sql'));
         }
+        $declencheur = self::RACINE . '/bonus-declencheur.sql';
+        if (file_exists($declencheur)) {
+            $db->exec(file_get_contents($declencheur));
+        }
         return $db;
     }
 
