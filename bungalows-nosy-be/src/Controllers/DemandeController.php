@@ -7,6 +7,7 @@ namespace Bungalows\Controllers;
 use Bungalows\Base;
 use Bungalows\Models\BungalowModel;
 use Bungalows\Models\ReservationModel;
+use Bungalows\Models\RemiseModel;
 use Bungalows\Dates;
 use Bungalows\Models\TarifModel;
 
@@ -58,6 +59,39 @@ class DemandeController
         ]);
     }
 
+    /** Calcule la meilleure remise R8, R9 et R10 pour un séjour. */
+    private static function calculerRemise(
+        array $demande,
+        array $nuits,
+        int $sousTotal,
+        string $jour
+    ): array {
+        $remiseLongueDuree = RemiseModel::calculerRemiseLongueDuree(count($nuits));
+
+        $sejoursTermines = RemiseModel::compterSejoursTermines(
+            $demande['email'],
+            $jour
+        );
+        $remiseFidelite = RemiseModel::calculerRemiseFidelite(
+            $sejoursTermines,
+            TarifModel::aUneNuitHauteSaison($nuits)
+        );
+
+        $pourcentage = RemiseModel::choisirRemise(
+            $remiseLongueDuree,
+            $remiseFidelite
+        );
+        $type = $pourcentage === 0
+            ? 'aucune'
+            : ($remiseLongueDuree >= $remiseFidelite ? 'longue durée' : 'fidélité');
+
+        return [
+            'type' => $type,
+            'pourcentage' => $pourcentage,
+            'montant' => intdiv($sousTotal * $pourcentage, 100),
+        ];
+    }
+
     /**
      * Calcule un devis sans enregistrer de réservation.
      */
@@ -99,9 +133,19 @@ class DemandeController
             return;
         }
 
-        // Devis partiel : la personne B ajoutera remise, taxe, total et acompte.
         $prixBase = (int) $bungalow['prix_base'];
         $sousTotal = TarifModel::sousTotal($prixBase, $nuits);
+
+        $remise = self::calculerRemise($demande, $nuits, $sousTotal, $jour);
+        $montantRemise = $remise['montant'];
+        $net = $sousTotal - $montantRemise;
+
+        // R11 : taxe sur les 7 premières nuits, pour les adultes uniquement.
+        $taxe = TarifModel::calculerTaxeSejour($demande['adultes'], count($nuits));
+        $total = $net + $taxe;
+
+        // R12 : acompte de 30 %, ou totalité du net si l'arrivée est proche.
+        $acompte = TarifModel::calculerAcompte($net, $demande['arrivee'], $jour);
 
         self::afficher([
             'saisie' => $demande,
@@ -110,6 +154,11 @@ class DemandeController
                 'lignes' => [
                     ['Nombre de nuits', (string) count($nuits)],
                     ['Sous-total', number_format($sousTotal, 0, ',', ' ') . ' Ar'],
+                    ['Remise', $remise['type'] . ' (' . $remise['pourcentage'] . '%) : ' . number_format($montantRemise, 0, ',', ' ') . ' Ar'],
+                    ['Net', number_format($net, 0, ',', ' ') . ' Ar'],
+                    ['Taxe de séjour', number_format($taxe, 0, ',', ' ') . ' Ar'],
+                    ['Total', number_format($total, 0, ',', ' ') . ' Ar'],
+                    ['Acompte', number_format($acompte, 0, ',', ' ') . ' Ar'],
                 ],
                 'detail' => TarifModel::detailNuits($prixBase, $nuits),
                 'reservable' => true,
