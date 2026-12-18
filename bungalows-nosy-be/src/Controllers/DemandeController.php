@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Bungalows\Controllers;
@@ -6,6 +7,8 @@ namespace Bungalows\Controllers;
 use Bungalows\Base;
 use Bungalows\Models\BungalowModel;
 use Bungalows\Models\ReservationModel;
+use Bungalows\Dates;
+use Bungalows\Models\TarifModel;
 
 class DemandeController
 {
@@ -65,11 +68,28 @@ class DemandeController
 
         $bungalow = BungalowModel::trouver($demande['id_bungalow']);
 
-        $erreurs = ReservationModel::validerDemande(
-            $demande,
-            $bungalow,
-            $jour
-        );
+        $erreurs = ReservationModel::validerDemande($demande, $bungalow, $jour);
+
+        $nuits = [];
+
+        // R7 et R2 : contrôlés seulement si la demande est valide, mais ensemble
+        if (empty($erreurs)) {
+            $nuits = Dates::nuits($demande['arrivee'], $demande['depart']);
+
+            $refus = TarifModel::refusSejourMinimal($nuits);
+            if ($refus !== null) {
+                $erreurs[] = $refus;
+            }
+
+            $disponibilite = BungalowController::voirDisponibilite(
+                $demande['id_bungalow'],
+                $demande['arrivee'],
+                $demande['depart']
+            );
+            if (!$disponibilite['disponible']) {
+                $erreurs[] = $disponibilite['message'];
+            }
+        }
 
         if (!empty($erreurs)) {
             self::afficher([
@@ -79,25 +99,20 @@ class DemandeController
             return;
         }
 
-        $disponibilite = BungalowController::voirDisponibilite(
-            $demande['id_bungalow'],
-            $demande['arrivee'],
-            $demande['depart']
-        );
-
-        if (!$disponibilite['disponible']) {
-            self::afficher([
-                'saisie' => $demande,
-                'resultat' => ['erreurs' => [$disponibilite['message']]],
-            ]);
-            return;
-        }
+        // Devis partiel : la personne B ajoutera remise, taxe, total et acompte.
+        $prixBase = (int) $bungalow['prix_base'];
+        $sousTotal = TarifModel::sousTotal($prixBase, $nuits);
 
         self::afficher([
             'saisie' => $demande,
-            'message' => [
-                'type' => 'ok',
-                'texte' => 'Demande acceptable.',
+            'resultat' => [
+                'erreurs' => [],
+                'lignes' => [
+                    ['Nombre de nuits', (string) count($nuits)],
+                    ['Sous-total', number_format($sousTotal, 0, ',', ' ') . ' Ar'],
+                ],
+                'detail' => TarifModel::detailNuits($prixBase, $nuits),
+                'reservable' => true,
             ],
         ]);
     }

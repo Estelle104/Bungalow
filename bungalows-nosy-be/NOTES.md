@@ -14,11 +14,12 @@
 ## Architecture choisie
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
-On a reparti le projet dans des packages : `src/Models`, et `src/Controllers` 
-DemandeController : Recupere les donnees du formulaire et calcul le devis 
-BungalowModel : Pour la communication et requete dans la base pour la table Bungalow
-FermetureModel : Pour la communication et requete dans la base pour la table Fermeture
-ReservationModel : Pour la communication et requete dans la base pour la table Reservation
+- On a reparti le projet dans des packages : `src/Models`, et `src/Controllers` 
+- DemandeController : Recupere les donnees du formulaire et calcul le devis 
+- BungalowModel : Pour la communication et requete dans la base pour la table Bungalow
+- FermetureModel : Pour la communication et requete dans la base pour la table Fermeture
+- ReservationModel : Pour la communication et requete dans la base pour la table Reservation
+- TarifModel : pour les règles de tarification
 
 
 ## Cas limites repérés (au moins 5)
