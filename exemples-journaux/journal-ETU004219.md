@@ -9,7 +9,7 @@
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1 | 18/12 13h34 | 1 | Disponibilité (R2) | `344d268` |13 tests : dans tests/test-dispo.php  | Requête SQL unique avec COUNT(*), UNION ALL et paramètres liés. Les réservations annulées ne bloquent pas la disponibilité.|
-| 1 | 18/12 13h56 | 1 | Integration voirDisponibilite | `08b413a` |  | |
+| 1 | 18/12 13h56 | 1 | Integration voirDisponibilite | `745f4e8` |  | |
 
 
 ## Relectures croisées
