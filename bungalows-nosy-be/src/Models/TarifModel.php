@@ -104,4 +104,20 @@ final class TarifModel
 
         return self::TAXE_PAR_ADULTE_NUIT * max($adultes, 0) * $nuitsTaxees;
     }
+
+    /** R12 : acompte de 30 %, arrondi au millier supérieur. */
+    public static function calculerAcompte(
+        int $net,
+        string $arrivee,
+        string $jour
+    ): int {
+        $net = max($net, 0);
+        $joursAvantArrivee = Dates::ecartJours($jour, $arrivee);
+
+        if ($joursAvantArrivee < 7) {
+            return $net;
+        }
+
+        return intdiv($net * 3 + 9999, 10000) * 1000;
+    }
 }
