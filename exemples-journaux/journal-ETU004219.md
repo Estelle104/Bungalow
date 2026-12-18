@@ -12,6 +12,7 @@
 | 2 | 18/12 13h56 | 1 | Integration voirDisponibilite | `745f4e8` |  | |
 | 3 | 18/12 14h27 | 1 | Creation fonction calculerRemiseLongueDuree  | `cbe9aaa` |  | |
 | 4 | 18/12 14h31 | 1 | FAire les test des retour des remise  | `b1ba1b8` | 1, 6, 7, 10, 13, 14 et 20 nuits |Tous les tests sont réussis. |
+| 5 | 18/12 14h44 | 1 | calculRemiseFidelite R9  | `05f5dff` |  | |
 
 ## Relectures croisées
 
