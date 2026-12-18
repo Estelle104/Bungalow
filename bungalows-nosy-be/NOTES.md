@@ -1,14 +1,14 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** Volatiana Estelle HERIMANANA  et Andry Fanantenana RANDRIANARISON 
+**Groupe / classe :** B prom 18
 
 ## Répartition du travail
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
-| 2 | | |
+| 1 | Validation de la demande (R1, R3, R4) |  |
+| 2 |  | |
 | 3 | | |
 
 ## Architecture choisie
