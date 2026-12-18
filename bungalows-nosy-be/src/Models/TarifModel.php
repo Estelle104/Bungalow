@@ -10,6 +10,7 @@ final class TarifModel
     public const HAUTE = 150;
     public const MOYENNE = 120;
     public const BASSE = 100;
+    public const TAXE_PAR_ADULTE_NUIT = 2000;
 
     /** R5 : coefficient de saison d'une nuit. On compare "MM-JJ" comme des textes. */
     public static function coefSaison(string $nuit): int
@@ -94,5 +95,29 @@ final class TarifModel
             return "Séjour minimal : $min nuits (vous en demandez " . count($nuits) . ').';
         }
         return null;
+    }
+
+    /** R11 : taxe de séjour sur les 7 premières nuits uniquement. */
+    public static function calculerTaxeSejour(int $adultes, int $nombreNuits): int
+    {
+        $nuitsTaxees = min(max($nombreNuits, 0), 7);
+
+        return self::TAXE_PAR_ADULTE_NUIT * max($adultes, 0) * $nuitsTaxees;
+    }
+
+    /** R12 : acompte de 30 %, arrondi au millier supérieur. */
+    public static function calculerAcompte(
+        int $net,
+        string $arrivee,
+        string $jour
+    ): int {
+        $net = max($net, 0);
+        $joursAvantArrivee = Dates::ecartJours($jour, $arrivee);
+
+        if ($joursAvantArrivee < 7) {
+            return $net;
+        }
+
+        return intdiv($net * 3 + 9999, 10000) * 1000;
     }
 }
