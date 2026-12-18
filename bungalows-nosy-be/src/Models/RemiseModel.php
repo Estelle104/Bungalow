@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 namespace Bungalows\Models;
+use Bungalows\Base;
+use PDO;
+
 
 class RemiseModel
 {
@@ -20,7 +23,54 @@ class RemiseModel
         return 0;
     }
 
-    // R9 : remise fidélité
+    /*
+    * R9 : compter les séjours terminés d'un client.
+    */
+    public static function compterSejoursTermines(
+        string $email,
+        string $jour
+    ): int {
+        $pdo = Base::ouvrir();
+
+        $sql = "
+            SELECT COUNT(*)
+            FROM reservation
+            WHERE LOWER(TRIM(email)) = LOWER(TRIM(:email))
+              AND statut = 'CONFIRMEE'
+              AND depart <= :jour
+        ";
+
+        $stmt = $pdo->prepare($sql);
+
+        $stmt->execute([
+            'email' => $email,
+            'jour' => $jour
+        ]);
+
+        return (int) $stmt->fetchColumn();
+    }
+    /*
+    * R9 : calcul de la remise fidélité.
+    */
+    public static function calculerRemiseFidelite(
+        int $nombreSejoursTermines,
+        bool $contientHauteSaison
+    ): int {
+        // Pas de remise fidélité en haute saison.
+        if ($contientHauteSaison) {
+            return 0;
+        }
+    
+        if ($nombreSejoursTermines >= 5) {
+            return 8;
+        }
+    
+        if ($nombreSejoursTermines >= 2) {
+            return 5;
+        }
+    
+        return 0;
+    }
 
     // R10 : choix de la meilleure remise
 }
