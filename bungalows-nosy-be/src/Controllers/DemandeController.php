@@ -165,4 +165,49 @@ class DemandeController
             ],
         ]);
     }
+
+    /**
+     * Annule une réservation (R13, R14) : suppression logique avec pénalité.
+     */
+    public static function annuler($id): void
+    {
+        $jour = self::jour();
+        $reservation = ReservationModel::trouver((int) $id);
+
+        $refus = ReservationModel::refusAnnulation($reservation, $jour);
+        if ($refus !== null) {
+            self::afficher(['message' => ['type' => 'erreur', 'texte' => $refus]]);
+            return;
+        }
+
+        $joursAvant = Dates::ecartJours($jour, $reservation['arrivee']);
+        $hauteSaison = TarifModel::estHauteSaison($reservation['arrivee']); // R14 : nuit d'arrivée seulement
+
+        $net = (int) $reservation['net'];
+        $verse = (int) $reservation['verse'];
+
+        $pourcentage = TarifModel::pourcentagePenalite($joursAvant, $hauteSaison);
+        $penalite = TarifModel::penalite($net, $pourcentage);
+        $solde = TarifModel::soldeAnnulation($penalite, $verse);
+
+        $fait = ReservationModel::annuler((int) $id, $jour, $penalite, $solde['remboursement']);
+        if (!$fait) {
+            self::afficher(['message' => ['type' => 'erreur', 'texte' => 'Annulation impossible.']]);
+            return;
+        }
+
+        self::afficher([
+            'message' => ['type' => 'ok', 'texte' => 'Réservation annulée.'],
+            'resultat' => [
+                'erreurs' => [],
+                'lignes' => [
+                    ['Jours avant l\'arrivée', (string) $joursAvant],
+                    ['Pénalité (' . $pourcentage . ' % du net)', $penalite],
+                    ['Déjà versé', $verse],
+                    ['Remboursement', $solde['remboursement']],
+                    ['Reste dû', $solde['reste_du']],
+                ],
+            ],
+        ]);
+    }
 }

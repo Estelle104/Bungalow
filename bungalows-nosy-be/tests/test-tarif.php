@@ -54,3 +54,35 @@ verifie('nuit du 24 déc',  $un('2027-12-24'), 5);
 verifie('nuit du 1er janv', $un('2028-01-01'), 5);
 verifie('nuit du 2 janv',  $un('2028-01-02'), 3);
 verifie('nuit du 6 janv',  $un('2028-01-06'), 1);
+
+// R13/R14 : paliers (hors haute saison)
+$pct = fn(int $j, bool $h) => TarifModel::pourcentagePenalite($j, $h);
+verifie('14 j hors haute',  $pct(14, false), 0);
+verifie('13 j hors haute',  $pct(13, false), 30);
+verifie('7 j hors haute',   $pct(7, false), 30);
+verifie('6 j hors haute',   $pct(6, false), 70);
+verifie('2 j hors haute',   $pct(2, false), 70);
+verifie('1 j hors haute',   $pct(1, false), 100);
+verifie('0 j hors haute',   $pct(0, false), 100);
+verifie('-3 j (dépassée)',  $pct(-3, false), 100);
+
+// R14 : paliers en haute saison
+verifie('28 j haute', $pct(28, true), 0);
+verifie('27 j haute', $pct(27, true), 30);
+verifie('14 j haute', $pct(14, true), 30);
+verifie('13 j haute', $pct(13, true), 70);
+verifie('4 j haute',  $pct(4, true), 70);
+verifie('3 j haute',  $pct(3, true), 100);
+
+// Pénalités du sujet
+verifie('pén. Rakoto 30 %',  TarifModel::penalite(456000, 30), 136800);
+verifie('pén. Rakoto 70 %',  TarifModel::penalite(456000, 70), 319200);
+verifie('pén. août 70 %',    TarifModel::penalite(1458000, 70), 1020600);
+verifie('pén. août 100 %',   TarifModel::penalite(1458000, 100), 1458000);
+
+// Soldes du sujet
+verifie('remb. Rakoto 30 %',  TarifModel::soldeAnnulation(136800, 137000)['remboursement'], 200);
+verifie('reste Rakoto 70 %',  TarifModel::soldeAnnulation(319200, 137000)['reste_du'], 182200);
+verifie('reste août 70 %',    TarifModel::soldeAnnulation(1020600, 438000)['reste_du'], 582600);
+verifie('reste août 100 %',   TarifModel::soldeAnnulation(1458000, 438000)['reste_du'], 1020000);
+verifie('remb. 0 pénalité',   TarifModel::soldeAnnulation(0, 137000)['remboursement'], 137000);

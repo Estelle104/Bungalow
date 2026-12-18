@@ -56,4 +56,6 @@ Flight::route('GET /', fn () => page());
 // Calculer un devis
 Flight::route('POST /devis', [DemandeController::class, 'devis']);
 
+Flight::route('POST /annuler/@id', [DemandeController::class, 'annuler']);
+
 Flight::start();

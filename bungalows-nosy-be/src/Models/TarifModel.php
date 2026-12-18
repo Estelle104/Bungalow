@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Bungalows\Models;
@@ -119,5 +120,36 @@ final class TarifModel
         }
 
         return intdiv($net * 3 + 9999, 10000) * 1000;
+    }
+
+    public static function pourcentagePenalite(int $joursAvant, bool $hauteSaison): int
+    {
+        $facteur = $hauteSaison ? 2 : 1;
+
+        if ($joursAvant >= 14 * $facteur) {
+            return 0;
+        }
+        if ($joursAvant >= 7 * $facteur) {
+            return 30;
+        }
+        if ($joursAvant >= 2 * $facteur) {
+            return 70;
+        }
+        return 100;
+    }
+
+    /** R13 : pénalité = net × pourcentage / 100, arrondie à l'ariary (0,5 vers le haut). */
+    public static function penalite(int $net, int $pourcentage): int
+    {
+        return intdiv($net * $pourcentage + 50, 100);
+    }
+
+    /** R13 : ce qu'on rend au client et ce qu'il doit encore. */
+    public static function soldeAnnulation(int $penalite, int $verse): array
+    {
+        return [
+            'remboursement' => max(0, $verse - $penalite),
+            'reste_du' => max(0, $penalite - $verse),
+        ];
     }
 }

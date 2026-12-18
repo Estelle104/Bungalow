@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Bungalows\Models;
@@ -96,7 +97,8 @@ class ReservationModel
     }
 
     // R2 : compter le nombre de conflits pour un bungalow sur une période donnée.
-    public static function compterConflits(int $idBungalow,string $arrivee,string $depart,?int $idReservationIgnoree = null): int {
+    public static function compterConflits(int $idBungalow, string $arrivee, string $depart, ?int $idReservationIgnoree = null): int
+    {
         $pdo = Base::ouvrir();
         $sql = "
             SELECT COUNT(*)
@@ -137,5 +139,50 @@ class ReservationModel
 
         return (int) $stmt->fetchColumn();
     }
-}
 
+    /*
+    * Refus d'annulation : réservation inconnue, déjà annulée, ou séjour terminé.
+    * Retourne un texte de refus, ou null si l'annulation est possible.
+    */
+    public static function refusAnnulation(?array $reservation, string $jour): ?string
+    {
+        if ($reservation === null) {
+            return "Réservation inconnue.";
+        }
+        if ($reservation['statut'] === 'ANNULEE') {
+            return "Cette réservation est déjà annulée.";
+        }
+        if (Dates::lire($jour) === null) {
+            return "La date d'annulation est invalide.";
+        }
+        if ($jour >= $reservation['depart']) {
+            return "Annulation impossible : le séjour est terminé.";
+        }
+        return null;
+    }
+
+
+    public static function annuler(int $id, string $dateAnnulation, int $penalite, int $remboursement): bool
+    {
+        $pdo = Base::ouvrir();
+
+        $stmt = $pdo->prepare("
+        UPDATE reservation
+        SET statut = 'ANNULEE',
+            penalite = :penalite,
+            remboursement = :remboursement,
+            annulee_le = :annulee_le
+        WHERE id = :id
+          AND statut = 'CONFIRMEE'
+    ");
+
+        $stmt->execute([
+            'penalite' => $penalite,
+            'remboursement' => $remboursement,
+            'annulee_le' => $dateAnnulation,
+            'id' => $id,
+        ]);
+
+        return $stmt->rowCount() === 1;
+    }
+}
