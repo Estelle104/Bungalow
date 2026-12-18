@@ -72,5 +72,14 @@ class RemiseModel
         return 0;
     }
 
-    // R10 : choix de la meilleure remise
+    // R10 : les remises ne sont pas cumulables.
+    // En cas d'égalité, la remise longue durée est retenue.
+    public static function choisirRemise(
+        int $remiseLongueDuree,
+        int $remiseFidelite
+    ): int {
+        return $remiseLongueDuree >= $remiseFidelite
+            ? $remiseLongueDuree
+            : $remiseFidelite;
+    }
 }
