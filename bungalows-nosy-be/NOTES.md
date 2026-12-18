@@ -20,6 +20,12 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 - FermetureModel : Pour la communication et requete dans la base pour la table Fermeture
 - ReservationModel : Pour la communication et requete dans la base pour la table Reservation
 - TarifModel : pour les règles de tarification
+On a reparti le projet dans des packages : `src/Models`, et `src/Controllers` 
+DemandeController : Recupere les donnees du formulaire et calcul le devis 
+BungalowModel : Pour la communication et requete dans la base pour la table Bungalow
+FermetureModel : Pour la communication et requete dans la base pour la table Fermeture
+ReservationModel : Pour la communication et requete dans la base pour la table Reservation
+RemiseModel: Pour les regle de la remise
 
 
 ## Cas limites repérés (au moins 5)
