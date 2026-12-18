@@ -14,6 +14,8 @@
 | 4 | 18/12 14h31 | 2 | FAire les test des retour des remise  | `b1ba1b8` | 1, 6, 7, 10, 13, 14 et 20 nuits |Tous les tests sont réussis. |
 | 5 | 18/12 14h44 | 2 | calculRemiseFidelite R9  | `05f5dff` |  | |
 | 6 | 18/12 14h48 | 2 | choisirRemise  | `f0e4bcb` |  | |
+| 7 | 18/12 14h54 | 2 | Tests de la remise fidélité (R9) | `f65c7e6` | 0, 1, 2, 4, 5 et 10 séjours terminés, avec et sans haute saison | Tous les tests sont réussis. La remise est de 0 %, 5 % ou 8 % selon le nombre de séjours, et 14h54 elle est annulée en haute saison. |
+| 8 | 18/12 | 2 | Tests du choix de la meilleure remise (R10) | `f65c7e6` | Remise longue durée supérieure, remise fidélité supérieure, égalité et absence de remise | Tous les tests sont réussis. Les remises ne sont pas cumulées et, en cas d'égalité, la remise longue durée est conservée. |
 
 ## Relectures croisées
 
