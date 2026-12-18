@@ -8,7 +8,7 @@
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | 18/12 10h45 | 1 | Disponibilité (R2) | `cab5046` |  | |
+| 1 | 18/12 10h45 | 1 | Disponibilité (R2) | `344d268` |13 tests : période libre, chevauchements, réservations annulées, fermetures, limites des périodes, bungalow inexistant et réservation ignorée  | Requête SQL unique avec COUNT(*), UNION ALL et paramètres liés. Les réservations annulées ne bloquent pas la disponibilité.|
 
 
 ## Relectures croisées
