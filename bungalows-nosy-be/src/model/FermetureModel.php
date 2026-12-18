@@ -1,10 +1,14 @@
 <?php
+declare(strict_types=1);
+
+namespace Bungalows\Models;
 
 use Bungalows\Base;
+use PDO;
 
 class FermetureModel
 {
-     public static function toutes(): array
+    public static function toutes(): array
     {
         $pdo = Base::ouvrir();
 
@@ -13,7 +17,7 @@ class FermetureModel
         return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
 
-     public static function parBungalow(int $idBungalow): array
+    public static function parBungalow(int $idBungalow): array
     {
         $pdo = Base::ouvrir();
 

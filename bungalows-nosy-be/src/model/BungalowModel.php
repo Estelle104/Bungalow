@@ -1,6 +1,10 @@
 <?php
+declare(strict_types=1);
+
+namespace Bungalows\Models;
 
 use Bungalows\Base;
+use PDO;
 
 class BungalowModel
 {
