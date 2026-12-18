@@ -18,7 +18,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | 13h10 | ChatGpt sur navigateur | Validation avec les regle de gestion  | gardée | '' |  | `a50fc78` |
+| 0 | 13h10 | ChatGpt sur navigateur | COrrection du fonction validerDemande et integration avec l'accueil.php  | gardée | '' |  | `a50fc78` |
 | 1 | | | | | | | |
 | 2 | | | | | | | |
 | 3 | | | | | | | |
