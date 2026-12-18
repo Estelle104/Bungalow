@@ -18,6 +18,7 @@
 | 8 | 18/12 | 2 | Tests du choix de la meilleure remise (R10) | `f65c7e6` | Remise longue durée supérieure, remise fidélité supérieure, égalité et absence de remise | Tests réussis. Les remises ne sont pas cumulées et, en cas d'égalité, la remise longue durée est conservée. |
 | 9 | 18/12 14h59 | 2 | Calcul de la taxe de séjour (R11) | dfbe98c | 2 adultes sur 3 nuits, 2 adultes sur 7 nuits, 2 adultes sur 10 nuits, 3 adultes sur 10 nuits et 0 adulte | Tests réussis. La taxe est de 2 000 Ar par adulte et par nuit, limitée aux 7 premières nuits. |
 | 10 | 18/12 15h06 | 2 | Calcul de l'acompte avec `calculerAcompte` (R12) | dc3d08e | Acompte de 30 %, arrondi supérieur, et paiement intégral si l'arrivée est prévue dans moins de 7 jours | Tests réussis. |
+| 11 | 18/12 15h16 | 2 | integration des remise + taxe dans devis  | `bb89888` |  | |
 
 ## Relectures croisées
 
