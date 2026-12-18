@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace Bungalows\Models;
 
 use Bungalows\Dates;
+use Bungalows\Base;
+use PDO;
 
 class ReservationModel
 {
