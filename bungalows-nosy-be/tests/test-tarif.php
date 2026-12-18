@@ -31,3 +31,26 @@ $min = fn(string $a, string $d) => TarifModel::sejourMinimal(Dates::nuits($a, $d
 verifie('24 → 27 déc (5 mini)',  $min('2027-12-24', '2027-12-27'), 5);
 verifie('14 → 16 juil (3 mini)', $min('2027-07-14', '2027-07-16'), 3);
 verifie('20 → 23 déc (accepté)', $min('2027-12-20', '2027-12-23'), 1);
+
+// R5 : bornes des saisons
+$coef = fn(string $nuit) => TarifModel::coefSaison($nuit);
+verifie('14 juil (moyenne)',  $coef('2027-07-14'), 120);
+verifie('15 juil (haute)',    $coef('2027-07-15'), 150);
+verifie('15 sept (haute)',    $coef('2027-09-15'), 150);
+verifie('16 sept (moyenne)',  $coef('2027-09-16'), 120);
+verifie('30 nov (moyenne)',   $coef('2027-11-30'), 120);
+verifie('1er déc (basse)',    $coef('2027-12-01'), 100);
+verifie('14 déc (basse)',     $coef('2027-12-14'), 100);
+verifie('15 déc (haute)',     $coef('2027-12-15'), 150);
+verifie('5 janv (haute)',     $coef('2028-01-05'), 150);
+verifie('6 janv (basse)',     $coef('2028-01-06'), 100);
+verifie('30 avril (basse)',   $coef('2027-04-30'), 100);
+verifie('1er mai (moyenne)',  $coef('2027-05-01'), 120);
+
+// R7 : une seule nuit à la frontière
+$un = fn(string $nuit) => TarifModel::sejourMinimal([$nuit]);
+verifie('nuit du 23 déc',  $un('2027-12-23'), 3);
+verifie('nuit du 24 déc',  $un('2027-12-24'), 5);
+verifie('nuit du 1er janv', $un('2028-01-01'), 5);
+verifie('nuit du 2 janv',  $un('2028-01-02'), 3);
+verifie('nuit du 6 janv',  $un('2028-01-06'), 1);

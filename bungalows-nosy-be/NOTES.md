@@ -8,7 +8,7 @@
 | Niveau | Personne A | Personne B |
 |---|---|---|
 | 1 | Validation de la demande (R1, R3, R4) |  |
-| 2 |  | |
+| 2 | Saisons, week-end, séjour minimal (R5 à R7)  | |
 | 3 | | |
 
 ## Architecture choisie
@@ -19,7 +19,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 - BungalowModel : Pour la communication et requete dans la base pour la table Bungalow
 - FermetureModel : Pour la communication et requete dans la base pour la table Fermeture
 - ReservationModel : Pour la communication et requete dans la base pour la table Reservation
-- TarifModel : pour les règles de tarification
+- TarifModel : pour les règles de tarification et check des sejour
 On a reparti le projet dans des packages : `src/Models`, et `src/Controllers` 
 DemandeController : Recupere les donnees du formulaire et calcul le devis 
 BungalowModel : Pour la communication et requete dans la base pour la table Bungalow

@@ -10,8 +10,9 @@
 |---|---|---|---|---|---|---|
 | 1 | 18/12 13h27 | 1 | Validation des dates (R1, R2, R3) | `a50fc78` | Départ = arrivée : refus, Vanille 2 / 5 enfants : refus, Ylang 0 adulte : refus, duree plus de 30 j : refus | `2027-2-5` acceptée à tort, lecture stricte du format , la reservation ne se fait pas sans adulte |
 | 2 | 18/12 14:30 | 2 | Correction devis | `a10e0ff` | test avec test-tarif | '' |
-| 4 | 18/12 12h20 | 2 | Saison de chaque nuit (R5) | `e90d41b` | 1er mai, 14 juillet, 15 décembre | Haute saison de fin d'année : `ou`, pas `et` |
-| 5 | 18/12 12h50 | 2 | Prix d'une nuit, week-end, arrondi entier (R6) | `18f7a5d` | Vanille vendredi 5 février : 216 000 | Calcul en entiers, plus de `float` |
+| 3 | 18/12 14h50 | 2 | Test de tarification `tests/test-tarif.php` (R5, R6, R7) | `8b55820` | Prix de nuit 180 000 / 216 000 / 324 000 ; sous-totaux A, B, D, E, F, G, H ; bornes des saisons ; bornes de R7 | Haute saison de fin d'année : `ou`, pas `et` |
+
+| 4 | 18/12 12h50 | 2 | Prix d'une nuit, week-end, arrondi entier (R6) | `18f7a5d` | Vanille vendredi 5 février : 216 000 | Calcul en entiers, plus de `float` |
 
 ## Relectures croisées
 
