@@ -30,6 +30,6 @@
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` |`cab5046` |
-| 2 | | |
+| 1 | `niveau-1` |`745f4e8` |
+| 2 | `niveau-2`|`0f7dbc8` |
 | 3 | | |
