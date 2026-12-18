@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Bungalows\Controllers;
 
-use Bungalows\Base;
 use Bungalows\Models\BungalowModel;
 use Bungalows\Models\ReservationModel;
 use Bungalows\Models\RemiseModel;
@@ -47,11 +46,9 @@ class DemandeController
      */
     private static function afficher(array $extra = []): void
     {
-        $db = Base::ouvrir();
-
         \Flight::render('accueil', $extra + [
             'bungalows' => BungalowModel::tous(),
-            'reservations' => $db->query('SELECT r.*, b.nom AS bungalow FROM reservation r JOIN bungalow b ON b.id = r.id_bungalow ORDER BY r.arrivee, r.id')->fetchAll(),
+            'reservations' => ReservationModel::toutesAvecBungalow(),
             'jour' => self::jour(),
             'saisie' => [],
             'resultat' => null,
@@ -209,5 +206,43 @@ class DemandeController
                 ],
             ],
         ]);
+    }
+    
+    /** R15 : vérifie puis enregistre une réservation dans une transaction verrouillée. */
+    public static function reserver(): void
+    {
+        $demande = self::demande();
+        $jour = self::jour();
+        try {
+            $bungalow = BungalowModel::trouver($demande['id_bungalow']);
+            $erreurs = ReservationModel::validerDemande($demande, $bungalow, $jour);
+
+            if (!empty($erreurs)) {
+                throw new \RuntimeException(implode(' ', $erreurs));
+            }
+
+            $nuits = Dates::nuits($demande['arrivee'], $demande['depart']);
+            $refus = TarifModel::refusSejourMinimal($nuits);
+            if ($refus !== null) {
+                throw new \RuntimeException($refus);
+            }
+
+            $sousTotal = TarifModel::sousTotal((int) $bungalow['prix_base'], $nuits);
+            $remise = self::calculerRemise($demande, $nuits, $sousTotal, $jour);
+            $net = $sousTotal - $remise['montant'];
+            $taxe = TarifModel::calculerTaxeSejour($demande['adultes'], count($nuits));
+            $acompte = TarifModel::calculerAcompte($net, $demande['arrivee'], $jour);
+
+            ReservationModel::reserver($demande, $net, $taxe, $acompte);
+            self::afficher([
+                'saisie' => $demande,
+                'message' => ['type' => 'ok', 'texte' => 'Réservation enregistrée avec succès.'],
+            ]);
+        } catch (\Throwable $e) {
+            self::afficher([
+                'saisie' => $demande,
+                'message' => ['type' => 'erreur', 'texte' => $e->getMessage()],
+            ]);
+        }
     }
 }

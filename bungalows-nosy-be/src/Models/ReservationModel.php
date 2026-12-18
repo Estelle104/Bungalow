@@ -97,9 +97,14 @@ class ReservationModel
     }
 
     // R2 : compter le nombre de conflits pour un bungalow sur une période donnée.
-    public static function compterConflits(int $idBungalow, string $arrivee, string $depart, ?int $idReservationIgnoree = null): int
-    {
-        $pdo = Base::ouvrir();
+    public static function compterConflits(
+        int $idBungalow,
+        string $arrivee,
+        string $depart,
+        ?int $idReservationIgnoree = null,
+        ?PDO $connexion = null
+    ): int {
+        $pdo = $connexion ?? Base::ouvrir();
         $sql = "
             SELECT COUNT(*)
             FROM (
@@ -138,6 +143,75 @@ class ReservationModel
         ]);
 
         return (int) $stmt->fetchColumn();
+    }
+
+    /** R15 : enregistre une réservation avec la connexion transactionnelle. */
+    public static function creer(PDO $pdo, array $demande, int $net, int $taxe, int $acompte): void
+    {
+        $sql = 'INSERT INTO reservation
+            (id_bungalow, nom_client, email, arrivee, depart, adultes, enfants,
+             net, taxe, verse, cree_le)
+            VALUES (:id_bungalow, :nom_client, :email, :arrivee, :depart, :adultes,
+                    :enfants, :net, :taxe, :verse, :cree_le)';
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            'id_bungalow' => $demande['id_bungalow'],
+            'nom_client' => $demande['nom_client'],
+            'email' => $demande['email'],
+            'arrivee' => $demande['arrivee'],
+            'depart' => $demande['depart'],
+            'adultes' => $demande['adultes'],
+            'enfants' => $demande['enfants'],
+            'net' => $net,
+            'taxe' => $taxe,
+            'verse' => $acompte,
+            'cree_le' => date('Y-m-d H:i:s'),
+        ]);
+    }
+
+    /** Récupère les réservations destinées à l'affichage. */
+    public static function toutesAvecBungalow(): array
+    {
+        $pdo = Base::ouvrir();
+        return $pdo->query(
+            'SELECT r.*, b.nom AS bungalow
+             FROM reservation r
+             JOIN bungalow b ON b.id = r.id_bungalow
+             ORDER BY r.arrivee, r.id'
+        )->fetchAll();
+    }
+
+    /** R15 : vérifie et enregistre une réservation dans une transaction SQLite. */
+    public static function reserver(
+        array $demande,
+        int $net,
+        int $taxe,
+        int $acompte
+    ): void {
+        $pdo = Base::ouvrir();
+
+        try {
+            $pdo->exec('BEGIN IMMEDIATE');
+
+            if (self::compterConflits(
+                $demande['id_bungalow'],
+                $demande['arrivee'],
+                $demande['depart'],
+                null,
+                $pdo
+            ) > 0) {
+                throw new \RuntimeException('Le bungalow est déjà occupé sur cette période.');
+            }
+
+            self::creer($pdo, $demande, $net, $taxe, $acompte);
+            $pdo->commit();
+        } catch (\Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $e;
+        }
     }
 
     /*
