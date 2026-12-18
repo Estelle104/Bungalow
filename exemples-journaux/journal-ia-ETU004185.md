@@ -20,7 +20,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | 13h10 | ChatGpt sur navigateur | COrrection du fonction validerDemande et integration avec l'accueil.php  | gardée | '' |  | `a50fc78` |
 | 1 | 14h30 | Claude sur navigateur | Implementer et corriger les fonctions pour les check des sejours | modifiée | J'ai modifie la facons dont il organise le code  | Relecture | `a10e0ff` |
-| 2 | | | | | | | |
+| 2 | 14h40 | Claude sur navigateur | Donner des donnees de test ou un fichier de test de mes fonctions | gardé | '' | Relecture | `8b55820` |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
