@@ -9,7 +9,7 @@
 |---|---|---|
 | 1 | Validation de la demande (R1, R3, R4) |  |
 | 2 | Saisons, week-end, séjour minimal (R5 à R7)  | |
-| 3 | | |
+| 3 | Annulation (R13, R14) | |
 
 ## Architecture choisie
 
