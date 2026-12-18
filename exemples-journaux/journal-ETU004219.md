@@ -16,7 +16,7 @@
 | 6 | 18/12 14h48 | 2 | choisirRemise  | `f0e4bcb` |  | |
 | 7 | 18/12 14h54 | 2 | Tests de la remise fidélité (R9) | `f65c7e6` | 0, 1, 2, 4, 5 et 10 séjours terminés, avec et sans haute saison | Tous les tests sont réussis. La remise est de 0 %, 5 % ou 8 % selon le nombre de séjours, et 14h54 elle est annulée en haute saison. |
 | 8 | 18/12 | 2 | Tests du choix de la meilleure remise (R10) | `f65c7e6` | Remise longue durée supérieure, remise fidélité supérieure, égalité et absence de remise | Tests réussis. Les remises ne sont pas cumulées et, en cas d'égalité, la remise longue durée est conservée. |
-| 9 | 18/12 14h59 | 2 | Calcul de la taxe de séjour (R11) |  | 2 adultes sur 3 nuits, 2 adultes sur 7 nuits, 2 adultes sur 10 nuits, 3 adultes sur 10 nuits et 0 adulte | Tests réussis. La taxe est de 2 000 Ar par adulte et par nuit, limitée aux 7 premières nuits. |
+| 9 | 18/12 14h59 | 2 | Calcul de la taxe de séjour (R11) | dfbe98c | 2 adultes sur 3 nuits, 2 adultes sur 7 nuits, 2 adultes sur 10 nuits, 3 adultes sur 10 nuits et 0 adulte | Tests réussis. La taxe est de 2 000 Ar par adulte et par nuit, limitée aux 7 premières nuits. |
 
 ## Relectures croisées
 
