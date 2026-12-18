@@ -95,6 +95,7 @@ class ReservationModel
         return $reservation ?: null;
     }
 
+    // R2 : compter le nombre de conflits pour un bungalow sur une période donnée.
     public static function compterConflits(int $idBungalow,string $arrivee,string $depart,?int $idReservationIgnoree = null): int {
         $pdo = Base::ouvrir();
         $sql = "
